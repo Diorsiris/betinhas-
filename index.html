@@ -2,771 +2,915 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<title>BETINHAS | Espaço VIP</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>BETINHAS | Conteúdos VIP</title>
 
-<style>
-:root {
-  --pink: #ff168c;
-  --black: #090909;
-  --card: #181818;
-  --gray: #aaa;
-}
+  <style>
+    :root {
+      --pink: #ff1493;
+      --black: #080808;
+      --dark: #151515;
+      --gray: #aaa;
+      --white: #fff;
+    }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-html {
-  scroll-behavior: smooth;
-}
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: Arial, sans-serif;
+    }
 
-body {
-  background: var(--black);
-  color: white;
-  font-family: Arial, sans-serif;
-  overflow-x: hidden;
-}
+    body.no-scroll {
+      overflow: hidden;
+    }
 
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  padding: 20px 6%;
-  background: #101010;
-  border-bottom: 1px solid #292929;
-}
+    button, a {
+      font: inherit;
+    }
 
-.logo {
-  color: var(--pink);
-  font-size: 27px;
-  font-weight: 900;
-  letter-spacing: 2px;
-}
+    button {
+      cursor: pointer;
+    }
 
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 17px;
-}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 13px;
-}
+    header {
+      background: #101010;
+      border-bottom: 2px solid var(--pink);
+      padding: 18px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
 
-nav a:hover {
-  color: var(--pink);
-}
+    .logo {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
 
-.hero {
-  text-align: center;
-  padding: 75px 20px;
-  background: linear-gradient(130deg,#39001f,#090909 70%);
-}
+    .logo span {
+      color: var(--pink);
+    }
 
-.hero h1 {
-  font-size: clamp(35px,7vw,58px);
-  margin-bottom: 14px;
-}
+    nav {
+      display: flex;
+      gap: 17px;
+      flex-wrap: wrap;
+    }
 
-.pink {
-  color: var(--pink);
-}
+    nav a {
+      font-size: 13px;
+      color: #ddd;
+    }
 
-.hero p {
-  color: #ccc;
-  line-height: 1.7;
-}
+    nav a:hover {
+      color: var(--pink);
+    }
 
-.btn {
-  display: inline-block;
-  border: 0;
-  border-radius: 8px;
-  background: var(--pink);
-  color: white;
-  padding: 13px 19px;
-  margin-top: 13px;
-  cursor: pointer;
-  text-decoration: none;
-  font-weight: bold;
-}
+    .hero {
+      text-align: center;
+      padding: 65px 20px;
+      background: linear-gradient(135deg, #210016, #080808 70%);
+    }
 
-.btn:hover {
-  opacity: .85;
-}
+    .hero h1 {
+      font-size: clamp(30px, 6vw, 52px);
+      margin-bottom: 15px;
+    }
 
-section {
-  padding: 48px 6%;
-}
+    .hero h1 span {
+      color: var(--pink);
+    }
 
-.heading {
-  text-align: center;
-  margin-bottom: 28px;
-}
+    .hero p {
+      color: #ccc;
+      max-width: 600px;
+      margin: auto;
+      line-height: 1.6;
+    }
 
-.heading h2 {
-  font-size: 27px;
-  margin-bottom: 8px;
-}
+    .hero-button {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 13px 25px;
+      border-radius: 30px;
+      background: var(--pink);
+      color: white;
+      font-weight: bold;
+    }
 
-.heading p {
-  color: var(--gray);
-}
+    .container {
+      width: 92%;
+      max-width: 1200px;
+      margin: 40px auto;
+    }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
-}
+    .section-title {
+      font-size: 25px;
+      margin-bottom: 22px;
+      border-left: 4px solid var(--pink);
+      padding-left: 12px;
+    }
 
-.card {
-  background: var(--card);
-  border: 1px solid #303030;
-  border-radius: 13px;
-  overflow: hidden;
-  min-width: 0;
-}
+    .section-description {
+      color: var(--gray);
+      margin-top: -12px;
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
 
-/* FOTOGRAFIAS 9:16 SEM CORTES */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 17px;
+    }
 
-.card img {
-  width: 100%;
-  aspect-ratio: 9 / 16;
-  height: auto;
-  object-fit: contain;
-  object-position: center;
-  display: block;
-  background: #090909;
-}
+    .card {
+      background: var(--dark);
+      border: 1px solid #292929;
+      border-radius: 13px;
+      overflow: hidden;
+      transition: .2s;
+    }
 
-.placeholder {
-  aspect-ratio: 9 / 16;
-  width: 100%;
-  background: linear-gradient(135deg,#450027,#111);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--pink);
-  font-weight: bold;
-}
+    .card:hover {
+      border-color: var(--pink);
+      transform: translateY(-3px);
+    }
 
-.card-content {
-  padding: 17px;
-  overflow-wrap: break-word;
-}
+    .media {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #222;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-.card-content h3 {
-  margin-bottom: 9px;
-}
+    .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      cursor: zoom-in;
+    }
 
-.card-content p {
-  color: #bbb;
-  font-size: 14px;
-  line-height: 1.5;
-}
+    .media video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
 
-.price {
-  color: var(--pink) !important;
-  font-size: 19px !important;
-  font-weight: bold;
-  margin-top: 9px;
-}
+    .placeholder {
+      color: #888;
+      text-align: center;
+      padding: 15px;
+      font-size: 13px;
+    }
 
-.card .btn {
-  width: 100%;
-  text-align: center;
-}
+    .card-content {
+      padding: 13px;
+    }
 
-.ad-box {
-  background: #190c15;
-  border: 1px solid var(--pink);
-  padding: 22px;
-  border-radius: 13px;
-  text-align: center;
-}
+    .card-content h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
 
-/* VIDEO ADAPTÁVEL */
+    .price {
+      color: var(--pink);
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
 
-video {
-  display: block;
-  max-width: 100%;
-  background: #000;
-  object-position: center;
-}
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 7px;
+      background: var(--pink);
+      color: white;
+      font-weight: bold;
+      text-align: center;
+    }
 
-.ad-box video,
-.modal-box video {
-  width: 100%;
-  max-width: 405px;
-  height: min(75vh,720px);
-  object-fit: contain;
-  border-radius: 10px;
-  margin: 15px auto;
-}
+    .btn:hover {
+      background: #d90075;
+    }
 
-footer {
-  text-align: center;
-  padding: 30px 15px;
-  color: #999;
-  border-top: 1px solid #292929;
-  font-size: 13px;
-  line-height: 1.8;
-}
+    .btn-secondary {
+      background: #292929;
+      margin-top: 8px;
+    }
 
-/* JANELAS */
+    .btn-secondary:hover {
+      background: #444;
+    }
 
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  background: #000e;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-  overflow-y: auto;
-}
+    .ad-box {
+      background: linear-gradient(135deg, #240018, #171717);
+      border: 1px solid var(--pink);
+      padding: 30px 20px;
+      border-radius: 15px;
+      text-align: center;
+    }
 
-.modal-box {
-  width: 100%;
-  max-width: 440px;
-  background: #191919;
-  border: 1px solid var(--pink);
-  padding: 23px;
-  border-radius: 14px;
-  max-height: 90vh;
-  overflow-y: auto;
-}
+    .ad-box h2 {
+      color: var(--pink);
+      margin-bottom: 12px;
+    }
 
-.modal-box h2 {
-  color: var(--pink);
-  margin-bottom: 15px;
-}
+    .ad-box p {
+      color: #ddd;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
 
-.modal-box p {
-  color: #ddd;
-  line-height: 1.7;
-  font-size: 14px;
-}
+    .ad-video {
+      width: 100%;
+      max-width: 450px;
+      max-height: 500px;
+      object-fit: contain;
+      background: #000;
+      border-radius: 10px;
+      margin: 15px auto;
+      display: block;
+    }
 
-.close {
-  float: right;
-  background: transparent;
-  color: white;
-  border: 0;
-  font-size: 26px;
-  cursor: pointer;
-}
+    footer {
+      background: #111;
+      border-top: 1px solid #333;
+      padding: 30px 15px;
+      text-align: center;
+      color: #aaa;
+      line-height: 1.8;
+      font-size: 13px;
+    }
 
-.small {
-  color: #999 !important;
-  font-size: 12px !important;
-  margin-top: 12px;
-}
+    footer strong {
+      color: var(--pink);
+    }
 
-/* CONFIRMAÇÃO DE IDADE */
+    /* Janela de pagamento */
 
-#age {
-  position: fixed;
-  inset: 0;
-  background: #080808;
-  z-index: 20;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  text-align: center;
-}
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0,0,0,.92);
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+    }
 
-.age-box {
-  max-width: 390px;
-}
+    .modal.active {
+      display: flex;
+    }
 
-.age-box h1 {
-  color: var(--pink);
-  font-size: 36px;
-  margin-bottom: 15px;
-}
+    .modal-content {
+      width: 100%;
+      max-width: 420px;
+      background: #171717;
+      border: 1px solid var(--pink);
+      border-radius: 15px;
+      padding: 25px;
+      position: relative;
+    }
 
-.age-box p {
-  color: #ccc;
-  line-height: 1.6;
-}
+    .modal-content h2 {
+      color: var(--pink);
+      margin-bottom: 15px;
+    }
 
-@media(max-width:600px) {
-  header {
-    justify-content: center;
-  }
+    .modal-content p {
+      color: #ddd;
+      margin: 12px 0;
+      line-height: 1.5;
+    }
 
-  nav {
-    justify-content: center;
-  }
+    .close {
+      position: absolute;
+      right: 15px;
+      top: 10px;
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 28px;
+    }
 
-  section {
-    padding: 35px 5%;
-  }
+    .payment-number {
+      background: #292929;
+      border: 1px solid #444;
+      padding: 13px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--pink);
+      margin: 15px 0;
+    }
 
-  .hero {
-    padding: 55px 18px;
-  }
+    /* Visualização de fotografia em ecrã inteiro */
 
-  .grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 10px;
-  }
+    .image-viewer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(0,0,0,.98);
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
 
-  .card-content {
-    padding: 10px;
-  }
+    .image-viewer.active {
+      display: flex;
+    }
 
-  .card-content h3 {
-    font-size: 14px;
-  }
+    .image-viewer img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
 
-  .card .btn {
-    font-size: 11px;
-    padding: 11px 5px;
-  }
+    .close-viewer {
+      position: absolute;
+      top: 15px;
+      right: 18px;
+      color: white;
+      background: var(--pink);
+      border: none;
+      border-radius: 50%;
+      width: 43px;
+      height: 43px;
+      font-size: 28px;
+      z-index: 3001;
+    }
 
-  .heading h2 {
-    font-size: 23px;
-  }
+    /* Aviso de idade */
 
-  .modal-box video,
-  .ad-box video {
-    height: 70vh;
-  }
-}
-</style>
+    .age-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      background: rgba(0,0,0,.97);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .age-box {
+      background: #171717;
+      border: 1px solid var(--pink);
+      border-radius: 15px;
+      padding: 30px 22px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    .age-box h2 {
+      color: var(--pink);
+      margin-bottom: 15px;
+    }
+
+    .age-box p {
+      color: #ccc;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .age-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .age-actions button {
+      flex: 1;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 45px 15px;
+      }
+
+      .container {
+        margin: 30px auto;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .card-content {
+        padding: 10px;
+      }
+
+      .card-content h3 {
+        font-size: 14px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- IDADE -->
-
-<div id="age">
-  <div class="age-box">
-    <h1>BETINHAS</h1>
-    <h2>Conteúdos exclusivos para adultos</h2>
-    <p>Este site destina-se exclusivamente a pessoas com 18 anos ou mais.</p>
-    <button class="btn" onclick="enterSite()">Tenho 18 anos ou mais</button>
-    <p class="small">Menores de 18 anos não estão autorizados a entrar.</p>
-  </div>
-</div>
-
-<!-- CABEÇALHO -->
-
-<header>
-  <div class="logo">BETINHAS</div>
-  <nav>
-    <a href="#pastas">Pastas VIP</a>
-    <a href="#modelos">Modelos</a>
-    <a href="#grupos">Grupos</a>
-    <a href="#publicidade">Publicidade</a>
-  </nav>
-</header>
-
-<!-- INÍCIO -->
-
-<div class="hero">
-  <h1>BEM-VINDO AO <span class="pink">BETINHAS</span></h1>
-  <p>
-    Descobre as nossas colecções, consulta as prévias<br>
-    e solicita o teu acesso exclusivo.
-  </p>
-  <a class="btn" href="#pastas">EXPLORAR CONTEÚDOS</a>
-</div>
-
-<!-- PASTAS -->
-
-<section id="pastas">
-  <div class="heading">
-    <h2>AS NOSSAS <span class="pink">PASTAS VIP</span></h2>
-    <p>Escolhe a tua pasta e consulta a prévia.</p>
-  </div>
-  <div class="grid" id="folderGrid"></div>
-</section>
-
-<!-- MODELOS -->
-
-<section id="modelos">
-  <div class="heading">
-    <h2>GALERIA DE <span class="pink">MODELOS</span></h2>
-    <p>Conhece os perfis apresentados na plataforma.</p>
-  </div>
-  <div class="grid" id="modelGrid"></div>
-</section>
-
-<!-- GRUPOS -->
-
-<section id="grupos">
-  <div class="heading">
-    <h2>GRUPOS <span class="pink">VIP</span></h2>
-    <p>Escolhe o teu grupo e solicita acesso.</p>
-  </div>
-  <div class="grid" id="groupGrid"></div>
-</section>
-
-<!-- PUBLICIDADE -->
-
-<section id="publicidade">
-  <div class="heading">
-    <h2>ÁREA DE <span class="pink">PUBLICIDADE</span></h2>
-    <p>Espaço reservado para campanhas e anúncios.</p>
+  <!-- AVISO DE IDADE -->
+  <div class="age-screen" id="ageScreen">
+    <div class="age-box">
+      <h2>BETINHAS 18+</h2>
+      <p>
+        Este espaço destina-se exclusivamente a adultos.
+        Ao continuar, confirmas que tens 18 anos ou mais.
+      </p>
+      <div class="age-actions">
+        <button class="btn" onclick="confirmAge()">Tenho 18+</button>
+        <button class="btn btn-secondary" onclick="leaveSite()">Sair</button>
+      </div>
+    </div>
   </div>
 
-  <div class="ad-box">
-    <h2>Anuncia a tua marca aqui!</h2>
-    <p>Vídeos promocionais e publicidade.</p>
+  <!-- CABEÇALHO -->
+  <header>
+    <div class="logo">BETI<span>NHAS</span></div>
 
-    <video id="adVideo" controls playsinline style="display:none"></video>
+    <nav>
+      <a href="#pastas">Pastas VIP</a>
+      <a href="#modelos">Modelos</a>
+      <a href="#grupos">Grupos VIP</a>
+      <a href="#publicidade">Publicidade</a>
+    </nav>
+  </header>
 
-    <p id="noAd" class="small">
-      Espaço disponível para publicidade.
+  <!-- DESTAQUE -->
+  <section class="hero">
+    <h1>Bem-vindo ao <span>BETINHAS</span></h1>
+    <p>
+      Descobre os nossos conteúdos e áreas exclusivas.
+      Escolhe a tua pasta, consulta a prévia e acompanha
+      as instruções de acesso.
     </p>
+    <a href="#pastas" class="hero-button">Explorar conteúdos</a>
+  </section>
 
-    <a class="btn"
-       href="https://wa.me/244957625206?text=Olá,%20quero%20anunciar%20no%20BETINHAS">
-       ANUNCIAR AQUI
-    </a>
-  </div>
-</section>
-
-<!-- RODAPÉ -->
-
-<footer>
-  <strong class="pink">BETINHAS</strong><br>
-  Plataforma destinada exclusivamente a adultos.<br>
-  © 2026 BETINHAS — Todos os direitos reservados.
-</footer>
-
-<!-- MODAL DE PRÉVIA -->
-
-<div class="modal" id="previewModal">
-  <div class="modal-box">
-    <button class="close" onclick="closeModal('previewModal')">×</button>
-    <h2 id="previewTitle">Prévia</h2>
-    <video id="previewVideo" controls playsinline></video>
-    <p id="previewMessage" class="small"></p>
-  </div>
-</div>
-
-<!-- MODAL DE PAGAMENTO -->
-
-<div class="modal" id="paymentModal">
-  <div class="modal-box">
-    <button class="close" onclick="closeModal('paymentModal')">×</button>
-    <h2>EFECTUAR PAGAMENTO</h2>
-    <p id="paymentDetails"></p>
-
-    <button class="btn" onclick="sendWhatsApp()">
-      ENVIAR COMPROVATIVO
-    </button>
-
-    <p class="small">
-      Após o pagamento, abre o WhatsApp e anexa manualmente
-      o comprovativo. O acesso é enviado depois da confirmação.
+  <!-- PASTAS -->
+  <section class="container" id="pastas">
+    <h2 class="section-title">Pastas VIP</h2>
+    <p class="section-description">
+      Escolhe uma pasta para consultar a prévia e o preço.
     </p>
-  </div>
-</div>
+    <div class="grid" id="foldersGrid"></div>
+  </section>
 
-<script>
+  <!-- MODELOS -->
+  <section class="container" id="modelos">
+    <h2 class="section-title">Galeria</h2>
+    <p class="section-description">
+      Fotografias de apresentação. Toca numa imagem para ampliar.
+    </p>
+    <div class="grid" id="modelsGrid"></div>
+  </section>
 
-/* ==================================
-   CONFIGURAÇÕES
-================================== */
+  <!-- GRUPOS -->
+  <section class="container" id="grupos">
+    <h2 class="section-title">Grupos VIP</h2>
+    <p class="section-description">
+      Consulta os grupos disponíveis e os respetivos valores.
+    </p>
+    <div class="grid" id="groupsGrid"></div>
+  </section>
 
-const EXPRESS_NUMBER = "947976177";
-const WHATSAPP_NUMBER = "244957625206";
+  <!-- PUBLICIDADE -->
+  <section class="container" id="publicidade">
+    <div class="ad-box">
+      <h2>ANUNCIA NO BETINHAS</h2>
+      <p>
+        Promove a tua marca, página, produto ou serviço
+        nesta área de publicidade.
+      </p>
 
-/* PASTAS VIP */
-
-const folders = [
-  {
-    name: "Pasta Bronze",
-    price: 500,
-    image: "COLOCA_AQUI_LINK_DA_FOTO",
-    video: "COLOCA_AQUI_LINK_DO_VIDEO",
-    description: "Consulta a prévia desta colecção."
-  },
-  {
-    name: "Pasta Premium",
-    price: 700,
-    image: "COLOCA_AQUI_LINK_DA_FOTO",
-    video: "COLOCA_AQUI_LINK_DO_VIDEO",
-    description: "Consulta a prévia desta colecção."
-  },
-  {
-    name: "Pasta Exclusiva",
-    price: 1000,
-    image: "COLOCA_AQUI_LINK_DA_FOTO",
-    video: "COLOCA_AQUI_LINK_DO_VIDEO",
-    description: "Consulta a prévia desta colecção."
-  }
-];
-
-/* GALERIA DE MODELOS */
-
-const models = [
-  {
-    name: "Modelo de biquíni",
-    image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi9gheyrI0XRTiKINIi8zCw94rF2DSHkLZnU541mXJCuTQCGvIJIBna4sG0YKNldmjdSlxdKpYrzO0B3gm2aXK5Vpe8JFWjA6Ua0ateG9eGKFLCxx9_O69u8Rmna3cVSS8p9qAvsF4LMU0lUuvwFYeGcPrHqF14NCUdIOpB-K9bbLB0o6xGzAd6rcbJRD8/s1350/a1AsHbMW.jpeg"
-  },
-  {
-    name: "Modelo Peladas",
-    image: "COLOCA_AQUI_LINK_DA_FOTO_2"
-  },
-  {
-    name: "Modelos Betinhas",
-    image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDsynP94zTyXZ84D-ZYZTZBwjcP7Jcc84P0Rq8BpCvY4xgjLBFg3OAKSlesI4fdnbvU2xaH0_r-e8BZJYRuaJ0Mg0-9LhnFtZOQhJM5entN8tsSv9G8Wxb60vOhAGLBhqkJ0Ek_IcIbJDy9rXkRbidL-JaUAPKElZayY4s7Oxr_blcOoHxtlPFNkTAeV0/s1219/20261028T112701w.jpg"
-  }
-];
-
-/* GRUPOS VIP */
-
-const groups = [
-  {
-    name: "Grupo Paraíso",
-    price: 1000,
-    image: "COLOCA_AQUI_LINK_DA_FOTO_DO_GRUPO"
-  },
-  {
-    name: "Grupo 3",
-    price: 2000,
-    image: "COLOCA_AQUI_LINK_DA_FOTO_DO_GRUPO"
-  },
-  {
-    name: "Grupo 1",
-    price: 500,
-    image: "COLOCA_AQUI_LINK_DA_FOTO_DO_GRUPO"
-  }
-];
-
-/* PUBLICIDADE */
-
-const advertisement = {
-  video: "COLOCA_AQUI_LINK_DO_VIDEO_PUBLICITARIO"
-};
-
-/* ==================================
-   FUNCIONAMENTO
-================================== */
-
-let selectedItem = "";
-let selectedPrice = 0;
-
-function enterSite() {
-  document.getElementById("age").style.display = "none";
-}
-
-function validImage(url) {
-  return typeof url === "string" &&
-    /^https?:\/\//i.test(url) &&
-    !url.includes("COLOCA_AQUI");
-}
-
-function validVideo(url) {
-  return typeof url === "string" &&
-    /^https?:\/\//i.test(url) &&
-    !url.includes("COLOCA_AQUI");
-}
-
-function imageHTML(url, alt) {
-  if (validImage(url)) {
-    return `
-      <img
-        src="${url}"
-        alt="${alt}"
-        loading="lazy"
-        onerror="this.outerHTML='<div class=&quot;placeholder&quot;>BETINHAS</div>'"
+      <!-- COLOCA AQUI O LINK DO TEU VÍDEO PUBLICITÁRIO -->
+      <video
+        class="ad-video"
+        controls
+        playsinline
+        preload="metadata"
+        id="advertisementVideo"
       >
-    `;
-  }
+        <source src="" type="video/mp4">
+        O teu navegador não suporta vídeos.
+      </video>
 
-  return '<div class="placeholder">BETINHAS</div>';
-}
+      <a
+        class="hero-button"
+        href="https://wa.me/244957625206?text=Olá,%20quero%20anunciar%20no%20BETINHAS"
+        target="_blank"
+        rel="noopener"
+      >
+        Quero anunciar
+      </a>
+    </div>
+  </section>
 
-/* MOSTRAR PASTAS */
+  <!-- RODAPÉ -->
+  <footer>
+    <strong>BETINHAS</strong><br>
+    Conteúdos exclusivos para adultos.<br>
+    Todos os conteúdos publicados devem ser fornecidos
+    com consentimento e autorização dos respetivos titulares.<br>
+    © 2026 BETINHAS. Todos os direitos reservados.
+  </footer>
 
-function renderFolders() {
-  document.getElementById("folderGrid").innerHTML =
-    folders.map((item, index) => `
-      <div class="card">
-        ${imageHTML(item.image,item.name)}
+  <!-- JANELA DE PAGAMENTO -->
+  <div class="modal" id="paymentModal">
+    <div class="modal-content">
+      <button class="close" onclick="closePayment()">×</button>
 
-        <div class="card-content">
-          <h3>${item.name}</h3>
-          <p>${item.description}</p>
+      <h2>Solicitar acesso</h2>
 
-          <p class="price">
-            ${item.price.toLocaleString("pt-PT")} Kz
-          </p>
+      <p id="selectedItem">Conteúdo selecionado</p>
 
-          <button class="btn" onclick="showPreview(${index})">
-            VER PRÉVIA
-          </button>
+      <p>Pagamento por Multicaixa Express:</p>
 
-          <button class="btn" onclick="showPayment(${index},'folder')">
-            EFECTUAR PAGAMENTO
-          </button>
-        </div>
+      <div class="payment-number" id="expressNumber">
+        947976177
       </div>
-    `).join("");
-}
 
-/* MOSTRAR MODELOS */
+      <button class="btn btn-secondary" onclick="copyNumber()">
+        Copiar número
+      </button>
 
-function renderModels() {
-  document.getElementById("modelGrid").innerHTML =
-    models.map(item => `
-      <div class="card">
-        ${imageHTML(item.image,item.name)}
+      <p>
+        Depois de efetuares o pagamento, envia o comprovativo
+        pelo WhatsApp. O acesso deve ser confirmado manualmente.
+      </p>
 
-        <div class="card-content">
-          <h3>${item.name}</h3>
-        </div>
-      </div>
-    `).join("");
-}
+      <a
+        id="whatsappPayment"
+        class="btn"
+        href="#"
+        target="_blank"
+        rel="noopener"
+      >
+        Enviar comprovativo
+      </a>
+    </div>
+  </div>
 
-/* MOSTRAR GRUPOS */
+  <!-- VISUALIZADOR DE IMAGENS -->
+  <div
+    class="image-viewer"
+    id="imageViewer"
+    onclick="closeImageViewer()"
+  >
+    <button
+      class="close-viewer"
+      onclick="closeImageViewer()"
+      aria-label="Fechar imagem"
+    >×</button>
 
-function renderGroups() {
-  document.getElementById("groupGrid").innerHTML =
-    groups.map((item,index) => `
-      <div class="card">
-        ${imageHTML(item.image,item.name)}
+    <img
+      id="fullImage"
+      src=""
+      alt="Fotografia ampliada"
+      onclick="event.stopPropagation()"
+    >
+  </div>
 
-        <div class="card-content">
-          <h3>${item.name}</h3>
+  <script>
+    /*
+      ======================================
+      CONFIGURAÇÕES DO BETINHAS
+      ======================================
+    */
 
-          <p class="price">
-            ${item.price.toLocaleString("pt-PT")} Kz
-          </p>
+    const EXPRESS_NUMBER = "947976177";
+    const WHATSAPP_NUMBER = "244957625206";
 
-          <button class="btn" onclick="showPayment(${index},'group')">
-            SOLICITAR ACESSO
-          </button>
-        </div>
-      </div>
-    `).join("");
-}
+    /*
+      COLOCA OS LINKS DAS TUAS FOTOS E VÍDEOS
+      NOS CAMPOS INDICADOS ABAIXO.
+    */
 
-/* PRÉVIA */
+    const folders = [
+      {
+        name: "Pasta Bronze",
+        price: 500,
+        image: "COLOCA_AQUI_LINK_DA_FOTO",
+        video: "COLOCA_AQUI_LINK_DO_VIDEO"
+      },
+      {
+        name: "Pasta Premium",
+        price: 700,
+        image: "COLOCA_AQUI_LINK_DA_FOTO",
+        video: "COLOCA_AQUI_LINK_DO_VIDEO"
+      },
+      {
+        name: "Pasta Exclusiva",
+        price: 1000,
+        image: "COLOCA_AQUI_LINK_DA_FOTO",
+        video: "COLOCA_AQUI_LINK_DO_VIDEO"
+      },
+      {
+        name: "Pasta VIP",
+        price: 1500,
+        image: "COLOCA_AQUI_LINK_DA_FOTO",
+        video: "COLOCA_AQUI_LINK_DO_VIDEO"
+      }
+    ];
 
-function showPreview(index) {
-  const item = folders[index];
-  const video = document.getElementById("previewVideo");
+    const models = [
+      {
+        name: "Modelo 1",
+        image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi9gheyrI0XRTiKINIi8zCw94rF2DSHkLZnU541mXJCuTQCGvIJIBna4sG0YKNldmjdSlxdKpYrzO0B3gm2aXK5Vpe8JFWjA6Ua0ateG9eGKFLCxx9_O69u8Rmna3cVSS8p9qAvsF4LMU0lUuvwFYeGcPrHqF14NCUdIOpB-K9bbLB0o6xGzAd6rcbJRD8/s1350/a1AsHbMW.jpeg"
+      },
+      {
+        name: "Modelo 2",
+        image: "COLOCA_AQUI_LINK_DA_FOTO_2"
+      },
+      {
+        name: "Modelo 3",
+        image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDsynP94zTyXZ84D-ZYZTZBwjcP7Jcc84P0Rq8BpCvY4xgjLBFg3OAKSlesI4fdnbvU2xaH0_r-e8BZJYRuaJ0Mg0-9LhnFtZOQhJM5entN8tsSv9G8Wxb60vOhAGLBhqkJ0Ek_IcIbJDy9rXkRbidL-JaUAPKElZayY4s7Oxr_blcOoHxtlPFNkTAeV0/s1219/20261028T112701w.jpg"
+      }
+    ];
 
-  document.getElementById("previewTitle").textContent = item.name;
+    const groups = [
+      {
+        name: "Grupo VIP 1",
+        price: 500,
+        image: "COLOCA_AQUI_LINK_DA_FOTO"
+      },
+      {
+        name: "Grupo VIP 2",
+        price: 1000,
+        image: "COLOCA_AQUI_LINK_DA_FOTO"
+      },
+      {
+        name: "Grupo VIP 3",
+        price: 2000,
+        image: "COLOCA_AQUI_LINK_DA_FOTO"
+      }
+    ];
 
-  if (validVideo(item.video)) {
-    video.src = item.video;
-    video.style.display = "block";
-    video.load();
+    /*
+      ======================================
+      FUNÇÕES DO SITE
+      ======================================
+    */
 
-    document.getElementById("previewMessage").textContent =
-      "Prévia gratuita do conteúdo.";
-  } else {
-    video.removeAttribute("src");
-    video.style.display = "none";
-
-    document.getElementById("previewMessage").textContent =
-      "Ainda não foi adicionado um vídeo de prévia.";
-  }
-
-  document.getElementById("previewModal").style.display = "flex";
-}
-
-/* PAGAMENTO */
-
-function showPayment(index,type) {
-  const item = type === "folder" ? folders[index] : groups[index];
-
-  selectedItem = item.name;
-  selectedPrice = item.price;
-
-  document.getElementById("paymentDetails").innerHTML =
-    "Produto: <strong>" + item.name + "</strong><br><br>" +
-    "Valor: <strong>" + item.price.toLocaleString("pt-PT") +
-    " Kz</strong><br><br>" +
-    "Multicaixa Express: <strong>" + EXPRESS_NUMBER +
-    "</strong><br><br>" +
-    "Depois do pagamento, envia o comprovativo pelo WhatsApp.";
-
-  document.getElementById("paymentModal").style.display = "flex";
-}
-
-/* WHATSAPP */
-
-function sendWhatsApp() {
-  const message =
-    "Olá! Quero solicitar acesso a " + selectedItem +
-    ". Valor: " + selectedPrice.toLocaleString("pt-PT") +
-    " Kz. Já efectuei o pagamento e vou enviar o comprovativo.";
-
-  window.open(
-    "https://wa.me/" + WHATSAPP_NUMBER +
-    "?text=" + encodeURIComponent(message),
-    "_blank"
-  );
-}
-
-/* FECHAR JANELAS */
-
-function closeModal(id) {
-  const modal = document.getElementById(id);
-  modal.style.display = "none";
-
-  if (id === "previewModal") {
-    const video = document.getElementById("previewVideo");
-
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
-  }
-}
-
-/* PUBLICIDADE */
-
-function renderAdvertisement() {
-  const video = document.getElementById("adVideo");
-
-  if (validVideo(advertisement.video)) {
-    video.src = advertisement.video;
-    video.style.display = "block";
-
-    document.getElementById("noAd").style.display = "none";
-    video.load();
-  }
-}
-
-/* FECHAR AO CLICAR FORA */
-
-document.querySelectorAll(".modal").forEach(modal => {
-  modal.addEventListener("click", function(event) {
-    if (event.target === modal) {
-      closeModal(modal.id);
+    function validImage(url) {
+      return url && !url.startsWith("COLOCA_AQUI");
     }
-  });
-});
 
-/* INICIAR SITE */
+    function imageHTML(url, alt) {
+      if (!validImage(url)) {
+        return '<div class="placeholder">Adiciona aqui o link da fotografia</div>';
+      }
 
-renderFolders();
-renderModels();
-renderGroups();
-renderAdvertisement();
+      return `<img src="${url}" alt="${alt}" loading="lazy"
+        onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;placeholder&quot;>Não foi possível carregar a imagem</div>'">`;
+    }
 
-</script>
+    function renderFolders() {
+      const grid = document.getElementById("foldersGrid");
 
+      grid.innerHTML = folders.map((item, index) => `
+        <article class="card">
+          <div class="media">
+            ${imageHTML(item.image, item.name)}
+          </div>
+          <div class="card-content">
+            <h3>${item.name}</h3>
+            <div class="price">${item.price.toLocaleString("pt-PT")} Kz</div>
+            <button class="btn"
+              onclick="openPayment('${item.name}', ${item.price})">
+              Solicitar acesso
+            </button>
+            ${validVideo(item.video) ? `
+              <button class="btn btn-secondary"
+                onclick="previewVideo('${item.video}')">
+                Ver prévia
+              </button>
+            ` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderModels() {
+      const grid = document.getElementById("modelsGrid");
+
+      grid.innerHTML = models.map(item => `
+        <article class="card">
+          <div class="media">
+            ${imageHTML(item.image, item.name)}
+          </div>
+          <div class="card-content">
+            <h3>${item.name}</h3>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderGroups() {
+      const grid = document.getElementById("groupsGrid");
+
+      grid.innerHTML = groups.map(item => `
+        <article class="card">
+          <div class="media">
+            ${imageHTML(item.image, item.name)}
+          </div>
+          <div class="card-content">
+            <h3>${item.name}</h3>
+            <div class="price">${item.price.toLocaleString("pt-PT")} Kz</div>
+            <button class="btn"
+              onclick="openPayment('${item.name}', ${item.price})">
+              Solicitar acesso
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function validVideo(url) {
+      return url && !url.startsWith("COLOCA_AQUI");
+    }
+
+    function previewVideo(url) {
+      if (!validVideo(url)) {
+        alert("Adiciona primeiro o link do vídeo.");
+        return;
+      }
+
+      const viewer = document.getElementById("imageViewer");
+      const image = document.getElementById("fullImage");
+
+      image.style.display = "none";
+
+      let video = document.getElementById("fullPreviewVideo");
+
+      if (!video) {
+        video = document.createElement("video");
+        video.id = "fullPreviewVideo";
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.style.maxWidth = "100%";
+        video.style.maxHeight = "90%";
+        video.style.objectFit = "contain";
+        viewer.appendChild(video);
+      }
+
+      video.src = url;
+      video.style.display = "block";
+      viewer.classList.add("active");
+      document.body.classList.add("no-scroll");
+      video.play().catch(() => {});
+    }
+
+    function openPayment(name, price) {
+      document.getElementById("selectedItem").textContent =
+        name + " — " + price.toLocaleString("pt-PT") + " Kz";
+
+      document.getElementById("expressNumber").textContent =
+        EXPRESS_NUMBER;
+
+      const message =
+        "Olá! Quero solicitar acesso a: " + name +
+        ". Valor: " + price + " Kz. Vou enviar o comprovativo.";
+
+      document.getElementById("whatsappPayment").href =
+        "https://wa.me/" + WHATSAPP_NUMBER +
+        "?text=" + encodeURIComponent(message);
+
+      document.getElementById("paymentModal").classList.add("active");
+      document.body.classList.add("no-scroll");
+    }
+
+    function closePayment() {
+      document.getElementById("paymentModal").classList.remove("active");
+      document.body.classList.remove("no-scroll");
+    }
+
+    function copyNumber() {
+      const number = EXPRESS_NUMBER;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(number)
+          .then(() => alert("Número copiado!"))
+          .catch(() => alert("Número: " + number));
+      } else {
+        alert("Número Multicaixa Express: " + number);
+      }
+    }
+
+    /*
+      ABRIR FOTOGRAFIA EM ECRÃ INTEIRO
+    */
+
+    function openImageViewer(url) {
+      const viewer = document.getElementById("imageViewer");
+      const image = document.getElementById("fullImage");
+      const video = document.getElementById("fullPreviewVideo");
+
+      if (video) {
+        video.pause();
+        video.style.display = "none";
+        video.removeAttribute("src");
+      }
+
+      image.style.display = "block";
+      image.src = url;
+
+      viewer.classList.add("active");
+      document.body.classList.add("no-scroll");
+    }
+
+    function closeImageViewer() {
+      const viewer = document.getElementById("imageViewer");
+      const image = document.getElementById("fullImage");
+      const video = document.getElementById("fullPreviewVideo");
+
+      viewer.classList.remove("active");
+      image.src = "";
+      image.style.display = "block";
+
+      if (video) {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+        video.style.display = "none";
+      }
+
+      document.body.classList.remove("no-scroll");
+    }
+
+    document.addEventListener("click", function(event) {
+      const img = event.target.closest(".card img");
+
+      if (img) {
+        openImageViewer(img.src);
+      }
+    });
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") {
+        closeImageViewer();
+        closePayment();
+      }
+    });
+
+    /*
+      AVISO DE IDADE
+    */
+
+    function confirmAge() {
+      document.getElementById("ageScreen").style.display = "none";
+    }
+
+    function leaveSite() {
+      window.location.href = "https://www.google.com";
+    }
+
+    /*
+      INICIAR SITE
+    */
+
+    renderFolders();
+    renderModels();
+    renderGroups();
+
+  </script>
 </body>
 </html>
